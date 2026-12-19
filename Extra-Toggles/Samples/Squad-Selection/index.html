@@ -40,6 +40,8 @@
   /* Hover: the button's own brand colour, with a glow in the same colour */
   .social a:hover, .social a:focus-visible { color: var(--brand); }
   .social svg { width: 24px; height: 24px; fill: currentColor; transition: filter .1s ease; }
+  /* The X mark fills its whole 24px box; the others have built-in margins, so shrink X to match. */
+  .social a[aria-label="X"] svg { transform: scale(.8); }
   .social a:hover svg, .social a:focus-visible svg { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 55%, transparent)); }
   .social a::after { content: attr(data-tooltip); position: absolute; top: calc(100% + 12px); left: 50%; z-index: 1;
               padding: 6px 10px; border-radius: 8px; white-space: nowrap; font-size: .75rem; font-weight: 400; line-height: 1.2;
