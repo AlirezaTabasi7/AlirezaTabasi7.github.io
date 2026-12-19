@@ -26,15 +26,24 @@
   main { max-width: 720px; width: 100%; text-align: center; }
   .title img { display: block; margin: 0 auto; width: 100%; max-width: 512px; height: auto; }
   .bar { width: 64px; height: 4px; border-radius: 2px; background: var(--accent); margin: 28px auto; }
-  h1 { font-size: 1.6rem; margin: 0 0 12px; }
-  p { color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
+  h1 { font-size: 1.6rem; margin: 0 0 12px; text-wrap: balance; }
+  p { color: var(--muted); line-height: 1.6; margin: 0 0 8px; text-wrap: balance; }
+  /* Groups: description, then contact, then the store button, then social links */
+  .contact { margin-top: 24px; }
+  /* Store button: like the docs site's primary buttons (orange, dark semi-bold text) with the navbar's cart icon */
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 11px 22px; border-radius: 8px;
+         background: var(--accent); color: var(--bg); font-weight: 600; font-size: 1rem; text-decoration: none;
+         transition: background-color .15s ease, box-shadow .15s ease; }
+  .cta svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .cta:hover { background: #ff8c1f; box-shadow: 0 0 14px rgba(255, 122, 0, .45); }
+  .cta:focus-visible { outline: 2px solid var(--hover-text); outline-offset: 3px; }
   /* Links: same as the docs site (src/css/links.css) */
   a { color: var(--accent); font-weight: 500; text-decoration-line: underline; text-decoration-thickness: 1px;
       text-underline-offset: 0.22em; text-decoration-skip-ink: none; text-decoration-color: var(--link-underline);
       transition: text-decoration-color .15s ease, text-decoration-thickness .15s ease; }
   a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   /* Social buttons: same hover glow and frosted tooltip as the docs site navbar (src/css/navbar-links.css) */
-  .social { display: flex; justify-content: center; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .social { display: flex; justify-content: center; gap: 24px; margin: 28px 0 0; padding: 0; list-style: none; }
   .social a { position: relative; display: flex; color: var(--muted); text-decoration: none;
               transition: color .1s ease; }
   /* Hover: the button's own brand colour, with a glow in the same colour */
@@ -60,8 +69,8 @@
   <h1>Documentation coming soon</h1>
   <p>We're putting the finishing touches on the Extra Toggles docs.</p>
   <p>In the meantime, the package comes with a README and 8 sample scenes with full source code.</p>
-  <p>Questions? Email <a href="mailto:ToolWeaver@gmail.com">ToolWeaver@gmail.com</a></p>
-  <p><a href="https://u3d.as/4pxn">Get Extra Toggles on the Unity Asset Store</a></p>
+  <p class="contact">Questions? Email <a href="mailto:ToolWeaver@gmail.com">ToolWeaver@gmail.com</a></p>
+  <a class="cta" href="https://u3d.as/4pxn"><svg viewBox="0 0 137.918 138.321" aria-hidden="true"><path d="M103.091,138.081c-8.222,0-14.91-6.685-14.91-14.9s6.688-14.899,14.91-14.899,14.91,6.684,14.91,14.899-6.688,14.9-14.91,14.9ZM103.091,118.281c-2.707,0-4.91,2.198-4.91,4.899s2.203,4.9,4.91,4.9,4.91-2.198,4.91-4.9-2.203-4.899-4.91-4.899Z"/><path d="M53.671,138.321c-8.222,0-14.91-6.685-14.91-14.9s6.688-14.9,14.91-14.9,14.91,6.685,14.91,14.9-6.688,14.9-14.91,14.9ZM53.671,118.521c-2.707,0-4.91,2.198-4.91,4.9s2.203,4.9,4.91,4.9,4.91-2.198,4.91-4.9-2.203-4.9-4.91-4.9Z"/><path d="M102.481,55.871h-50.88c-2.762,0-5-2.239-5-5s2.238-5,5-5h50.88c2.762,0,5,2.239,5,5s-2.238,5-5,5Z"/><path d="M80.181,78.911h-23.57c-2.762,0-5-2.238-5-5s2.238-5,5-5h23.57c2.762,0,5,2.238,5,5s-2.238,5-5,5Z"/><path d="M107.051,102.121h-57.18c-8.541,0-15.296-5.292-17.209-13.482-4.602-19.661-14.684-62.788-17.168-73.416L2.945,9.558C.427,8.423-.692,5.461.444,2.944,1.581.427,4.542-.692,7.058.444l14.8,6.68c1.419.64,2.458,1.904,2.812,3.419,0,0,12.459,53.299,17.729,75.818.855,3.661,3.578,5.76,7.472,5.76h57.18c4.528,0,7.33-1.972,8.326-5.861,2.929-11.456,8.689-34.024,12.078-47.333.738-3.011.604-5.391-.391-6.659-1.275-1.625-4.415-1.868-6.174-1.868H45.941c-2.762,0-5-2.239-5-5s2.238-5,5-5h74.95c7.913,0,12.004,3.097,14.042,5.696,2.073,2.643,4.142,7.435,2.225,15.255-3.401,13.355-9.162,35.927-12.093,47.388-2.146,8.38-8.881,13.382-18.014,13.382Z"/></svg>Get it on the Unity Asset Store</a>
   <ul class="social">
     <li><a href="https://discord.gg/hbMWpyHaf" target="_blank" rel="noopener" aria-label="Discord" data-tooltip="Join us on Discord" style="--brand:#5865F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
     <li><a href="https://www.youtube.com/@ToolWeaver" target="_blank" rel="noopener" aria-label="YouTube" data-tooltip="Watch us on YouTube" style="--brand:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
